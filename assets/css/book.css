@@ -241,8 +241,9 @@ h3 { font: 600 20px/1.3 var(--sans); }
 
 /* reviews: the athlete's photograph beside the quotation */
 .rv { display: grid; grid-template-columns: 4fr 8fr; min-height: clamp(320px, 42svh, 440px); }
-.rv-who { position: relative; margin: 0; background: var(--ink); color: #fff; overflow: hidden; }
-.rv-who img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.rv-who { position: relative; margin: 0; background: var(--ink); color: #fff; overflow: clip; contain: size; }
+/* a long review is taller than the screen: the photograph stays in view while the text is read */
+.rv-who img { position: sticky; top: 0; width: 100%; height: min(100%, 100svh); object-fit: cover; object-position: 50% 30%; }
 .rv-who figcaption { position: absolute; left: 0; bottom: 0; padding: 18px 28px 20px; background: var(--ink); }
 .rv-who b { display: block; font: 600 var(--s-lead)/1.25 var(--sans); }
 .rv-who span { display: block; color: rgba(255,255,255,.72); font-size: var(--s-small); }
@@ -259,6 +260,18 @@ h3 { font: 600 20px/1.3 var(--sans); }
 .rv.s-paper .rv-say { background: var(--paper); }
 .rv.flip { grid-template-columns: 8fr 4fr; }
 .rv.flip .rv-who { order: 2; }
+/* reviews from Instagram: where it was said, the numbers behind it, the date of each post */
+.rv-src { margin-bottom: 22px; font-size: var(--s-small); font-weight: 600; color: var(--red); }
+.rv-src a { text-decoration: none; }
+.rv-src a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rv-src span { font-weight: 500; color: var(--soft); }
+.rv-res { display: flex; flex-wrap: wrap; gap: 18px 40px; max-width: 62ch; margin-top: 36px; padding-top: 22px; border-top: 1px solid rgba(21,21,21,.16); }
+.rv-res li { display: grid; gap: 6px; }
+.rv-res b { font: var(--sw) var(--s-sub)/1 var(--serif); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.rv-res span { max-width: 16ch; font-size: var(--s-small); line-height: 1.35; color: var(--soft); }
+.rv-say .rv-when { font-size: var(--s-small); font-weight: 600; color: var(--soft); }
+.rv-say .rv-when:not(:first-child) { margin-top: 14px; }
+.rv-more { padding: clamp(28px, 3vw, 40px) var(--m) 0; }
 
 .sec-head { padding-bottom: clamp(48px, 5vw, 72px); }
 
@@ -292,6 +305,7 @@ h3 { font: 600 20px/1.3 var(--sans); }
   .rv .rv-say { order: 1; padding: 32px var(--m) 28px; }
   .rv .rv-who, .rv.flip .rv-who { order: 0; aspect-ratio: 4 / 3; }
   .rv-who figcaption { padding: 14px var(--m) 16px; }
+  .rv-res { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin-top: 28px; }
   .plans { grid-template-columns: minmax(0, 1fr); }
   .plan .btn { width: 100%; }
 }
