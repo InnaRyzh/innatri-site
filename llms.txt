@@ -16,6 +16,7 @@ Coach: Inna Ryzhykh (Инна Рыжих / Інна Рижих). Contact: Telegr
 ## Free tools (English)
 
 - [VDOT calculator](https://innatri.com/en/calculator.html): Free VDOT calculator based on Jack Daniels' formula: training paces, 5 zones, race predictions from 5K to marathon, split tables and race nutrition plan.
+- [What to wear running calculator](https://innatri.com/en/what-to-wear-running.html): Free running outfit picker by temperature, wind, rain and snow, for easy runs and intervals, in °F and °C, with one-tap local weather. Outfits chosen by a coach with 16 years in professional triathlon.
 - [Garmin running dashboard guide](https://innatri.com/en/guides/dashboard/): Turn your Garmin Connect Personal API Key into a free running dashboard with Claude Code: easy vs hard runs, load periodization, technique and fitness trends. Your data stays on your computer.
 
 ## Articles (English)
@@ -41,6 +42,7 @@ Coach: Inna Ryzhykh (Инна Рыжих / Інна Рижих). Contact: Telegr
 - [Отзывы](https://innatri.com/reviews.html)
 - [Контакты](https://innatri.com/contact.html)
 - [Калькулятор VDOT](https://innatri.com/calculator.html): Калькулятор VDOT онлайн по формуле Джека Дэниелса: темпы тренировок, 5 пульсовых зон, прогнозы от 5К до марафона, таблица сплитов и план питания на гонку.
+- [Что надеть на пробежку: подбор одежды по погоде](https://innatri.com/kak-odevatsya-na-probezhku.html): Бесплатный подбор беговой одежды по температуре, ветру, дождю и снегу, от +30 до −15 °C, отдельно для лёгкого бега и интервалов. Шпаргалка по градусам и советы тренера.
 - [Беговой дашборд по ключу Garmin](https://innatri.com/guides/dashboard/)
 - [Гайд «Возвращение после перерыва»](https://innatri.com/guides/vozvrashchenie.html): Гайд о возвращении к бегу после отпуска, болезни, травмы или выгорания. 46 страниц в мобильном формате: схемы, критерии, красные флаги. Бесплатно.
 
@@ -73,6 +75,7 @@ Coach: Inna Ryzhykh (Инна Рыжих / Інна Рижих). Contact: Telegr
 - [Тренер з триатлону онлайн](https://innatri.com/ua/triathlon.html)
 - [Тарифи](https://innatri.com/ua/pricing.html)
 - [Калькулятор VDOT](https://innatri.com/ua/calculator.html)
+- [Що одягнути на пробіжку: підбір одягу за погодою](https://innatri.com/ua/yak-odyagatysya-na-probizhku.html): Безкоштовний підбір бігового одягу за температурою, вітром, дощем і снігом, від +30 до −15 °C, окремо для легкого бігу та інтервалів.
 - [Контакти](https://innatri.com/ua/contact.html)
 
 ## Статті (українська)
