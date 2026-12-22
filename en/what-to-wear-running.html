@@ -600,14 +600,13 @@ const FAST=[
  [-5,'Fleece-lined long-sleeve','Fleece-lined tights','Light beanie, thin neck gaiter, thin gloves'],
  [-10,'Fleece-lined long-sleeve + light wind jacket','Fleece-lined tights','Warm REDHEAD beanie, neck gaiter, thin gloves']];
 const band=(list,c)=>list.find(r=>c>=r[0])||list[list.length-1];
-const rainToSnow=q=>!!q.rain&&q.c<0;
+const rainToSnow=q=>!!q.rain&&q.c<0,snowToRain=q=>!!q.snow&&q.c>=5;
 function choose(q){
- const {c,wind}=q,frozen=rainToSnow(q),rain=q.rain&&!frozen,snow=q.snow||frozen,fast=!!q.run,pick=[];
- const warn=snow&&c>=5?'It almost never snows at this temperature. Check the forecast again and, if the snow has stopped, switch off “Snow”.':
-  c>=35||fast&&c>=30?'In this heat I’d move the workout to early morning or late evening.':
+ const {c,wind}=q,frozen=rainToSnow(q),melted=snowToRain(q),rain=q.rain&&!frozen||melted,snow=q.snow&&!melted||frozen,fast=!!q.run,pick=[];
+ const warn=c>=35||fast&&c>=30?'In this heat I’d move the workout to early morning or late evening.':
   c< -15?'I don’t run outside when it’s this cold. Today it’s better to go to the gym.':
   fast&&c< -10?'An easy run is still fine in this cold, but I’d move intervals indoors.':'';
- if(warn)return {kit:{season:q.season},stop:true,title:snow&&c>=5?'Is it really snowing?':'I’d change today’s plan',pick,tip:warn};
+ if(warn)return {kit:{season:q.season},stop:true,title:'I’d change today’s plan',pick,tip:warn};
  let [,top,bottom,extra]=band(fast?FAST:EASY,c);
  const swapOuter=to=>{top=top.includes(' + ')?top.replace(/ \+ .*/,' + '+to):top+' + '+to};
  if((wind||rain)&&bottom==='Thin tights or shorts')bottom='Thin tights';
@@ -655,6 +654,7 @@ function choose(q){
   !fast&&c<14?'A vest covers your chest from the wind, and your arms stay cooler than in a jacket.':
   c<14?'If you feel cool for the first mile, that’s normal. You’ll warm up.':
   'Choose a synthetic running T-shirt. A cotton one soaks up sweat, gets heavy and dries slowly.';
+ if(melted)tip='At this temperature it usually rains, so I picked an outfit for rain. '+tip;
  return {kit,pick,title:'I’d wear',tip,stop:false}
 }
 function plate(k){return k.frame??0}
@@ -743,7 +743,7 @@ const lowF=n=>Math.ceil((n-.5)*1.8+32),highF=n=>Math.ceil((n+.5)*1.8+32)-1,
 const format=c=>plus(unit?Math.round(c*1.8+32):c),
  degree=()=> (unit&&fValue!==null?plus(fValue):format(state.c))+'°'+(unit?'F':'C'),
  tag=()=>pres[state.season]===state.c?seasons[state.season]+' · '+degree():degree(),
- shown=k=>k==='rain'?state.rain&&!rainToSnow(state):k==='snow'?state.snow||rainToSnow(state):!!state[k],
+ shown=k=>k==='rain'?state.rain&&!rainToSnow(state)||snowToRain(state):k==='snow'?state.snow&&!snowToRain(state)||rainToSnow(state):!!state[k],
  attributes=()=>['wind','rain','snow'].filter(shown).map(k=>document.querySelector('[data-k="'+k+'"]').textContent.trim());
 function currentPicture(){
  const now=kitNow;
@@ -820,7 +820,7 @@ function display(runCut=true){
 }
 all('[data-s]').forEach(b=>b.onclick=()=>{let j=+b.dataset.s;state={...init(j),run:state.run,snow:false};fValue=null;display()});
 all('[data-r]').forEach(b=>b.onclick=()=>{state.run=+b.dataset.r;display()});
-all('[data-k]').forEach(b=>b.onclick=()=>{let k=b.dataset.k;if(k==='snow'&&rainToSnow(state)){state.rain=false;display();return}state[k]=!state[k];if(state[k]&&k==='rain')state.snow=false;if(state[k]&&k==='snow')state.rain=false;state.solid=false;display()});
+all('[data-k]').forEach(b=>b.onclick=()=>{let k=b.dataset.k;if(k==='snow'&&rainToSnow(state)||k==='rain'&&snowToRain(state)){state.rain=state.snow=false;display();return}state[k]=!state[k];if(state[k]&&k==='rain')state.snow=false;if(state[k]&&k==='snow')state.rain=false;state.solid=false;display()});
 function changeTemp(value){
  if(!Number.isFinite(value)){display(false);return}
  const val=Math.round(Math.min(unit?140:60,Math.max(unit?-58:-50,value)));

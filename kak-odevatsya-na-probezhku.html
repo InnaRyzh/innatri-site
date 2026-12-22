@@ -603,15 +603,14 @@ const FAST=[
  [-5,'Лонгслив с флисом','Лосины с флисом','Лёгкая шапка, тонкий бафф, тонкие перчатки'],
  [-10,'Лонгслив с флисом + лёгкая ветровка','Лосины с флисом','Тёплая шапка REDHEAD, бафф, тонкие перчатки']];
 const band=(list,c)=>list.find(r=>c>=r[0])||list[list.length-1];
-const rainToSnow=q=>!!q.rain&&q.c<0;
+const rainToSnow=q=>!!q.rain&&q.c<0,snowToRain=q=>!!q.snow&&q.c>=5;
 function choose(q){
- // Дождь в минус считаю снегом: одежда, картинка и кнопка как для снега.
- const {c,wind}=q,frozen=rainToSnow(q),rain=q.rain&&!frozen,snow=q.snow||frozen,fast=!!q.run,pick=[];
- const warn=snow&&c>=5?'При такой температуре снега почти не бывает. Проверь прогноз ещё раз и, если снег уже закончился, выключи кнопку «Снег».':
-  c>=35||fast&&c>=30?'В такую жару я бы перенесла тренировку на раннее утро или поздний вечер.':
+ // Дождь в минус считаю снегом, снег от +5 считаю дождём: одежда, картинка и кнопка меняются вместе.
+ const {c,wind}=q,frozen=rainToSnow(q),melted=snowToRain(q),rain=q.rain&&!frozen||melted,snow=q.snow&&!melted||frozen,fast=!!q.run,pick=[];
+ const warn=c>=35||fast&&c>=30?'В такую жару я бы перенесла тренировку на раннее утро или поздний вечер.':
   c< -15?'В такой мороз я на улице не бегаю. Сегодня лучше пойти в зал.':
   fast&&c< -10?'Спокойно побегать в такой мороз ещё можно, а интервалы я бы перенесла в зал.':'';
- if(warn)return {kit:{season:q.season},stop:true,title:snow&&c>=5?'Точно снег?':'Сегодня я бы поменяла план',pick,tip:warn};
+ if(warn)return {kit:{season:q.season},stop:true,title:'Сегодня я бы поменяла план',pick,tip:warn};
  let [,top,bottom,extra]=band(fast?FAST:EASY,c);
  const swapOuter=to=>{top=top.includes(' + ')?top.replace(/ \+ .*/,' + '+to):top+' + '+to};
  // +10…+13 на лёгкую: шорты только в сухую погоду без ветра.
@@ -664,6 +663,7 @@ function choose(q){
   !fast&&c<14?'В жилете грудь закрыта от ветра, а рукам не так жарко, как в ветровке.':
   c<14?'Если первый километр тебе прохладно, это нормально, дальше согреешься.':
   'Футболку выбирай беговую, из синтетики. Хлопковая впитает пот, станет тяжёлой и будет долго сохнуть.';
+ if(melted)tip='При такой температуре обычно идёт дождь, поэтому я подобрала одежду для дождя. '+tip;
  return {kit,pick,title:'Я бы надела',tip,stop:false}
 }
 function plate(k){return k.frame??0}
@@ -752,7 +752,7 @@ const lowF=n=>Math.ceil((n-.5)*1.8+32),highF=n=>Math.ceil((n+.5)*1.8+32)-1,
 const format=c=>plus(unit?Math.round(c*1.8+32):c),
  degree=()=> (unit&&fValue!==null?plus(fValue):format(state.c))+' °'+(unit?'F':'C'),
  tag=()=>pres[state.season]===state.c?seasons[state.season]+' · '+degree():degree(),
- shown=k=>k==='rain'?state.rain&&!rainToSnow(state):k==='snow'?state.snow||rainToSnow(state):!!state[k],
+ shown=k=>k==='rain'?state.rain&&!rainToSnow(state)||snowToRain(state):k==='snow'?state.snow&&!snowToRain(state)||rainToSnow(state):!!state[k],
  attributes=()=>['wind','rain','snow'].filter(shown).map(k=>document.querySelector('[data-k="'+k+'"]').textContent.trim());
 function currentPicture(){
  const now=kitNow;
@@ -829,7 +829,7 @@ function display(runCut=true){
 }
 all('[data-s]').forEach(b=>b.onclick=()=>{let j=+b.dataset.s;state={...init(j),run:state.run,snow:false};fValue=null;display()});
 all('[data-r]').forEach(b=>b.onclick=()=>{state.run=+b.dataset.r;display()});
-all('[data-k]').forEach(b=>b.onclick=()=>{let k=b.dataset.k;if(k==='snow'&&rainToSnow(state)){state.rain=false;display();return}state[k]=!state[k];if(state[k]&&k==='rain')state.snow=false;if(state[k]&&k==='snow')state.rain=false;state.solid=false;display()});
+all('[data-k]').forEach(b=>b.onclick=()=>{let k=b.dataset.k;if(k==='snow'&&rainToSnow(state)||k==='rain'&&snowToRain(state)){state.rain=state.snow=false;display();return}state[k]=!state[k];if(state[k]&&k==='rain')state.snow=false;if(state[k]&&k==='snow')state.rain=false;state.solid=false;display()});
 function changeTemp(value){
  if(!Number.isFinite(value)){display(false);return}
  const val=Math.round(Math.min(unit?140:60,Math.max(unit?-58:-50,value)));
