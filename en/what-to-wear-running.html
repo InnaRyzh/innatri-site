@@ -526,7 +526,7 @@ button,a,summary{touch-action:manipulation}
 <div><h3>Rain</h3><div>
 <p>If it’s colder than 59°F (15°C), I wear a waterproof jacket with a hood. Once you’ve warmed up, open the underarm zips if it has them. That jacket gets too hot for intervals, so at 54–57°F (12–14°C) a light wind jacket and a cap are enough.</p>
 <p>In warm rain you can run without a jacket. Wear a cap anyway, so the drops stay out of your eyes.</p>
-<p>Near freezing, check for ice under the puddles. If it rains at 32°F (0°C) or below, I would run on a treadmill.</p></div></div>
+<p>Near freezing, check for ice under the puddles. If the road is icy, I would run on a treadmill.</p></div></div>
 <div><h3>Winter</h3><div>
 <p>At 19°F (−7°C) with no wind I feel very cool for the first 12–14 minutes. Then I warm up, and from there I’m comfortable.</p>
 <p>Tuck your long-sleeve into your tights to keep your lower back warm. Below 14°F (−10°C) I run short loops close to home: if I get cold, I’m back in the warmth in five minutes. I have never run outside below 5°F (−15°C). On a day like that it’s better to go to the gym.</p>
@@ -600,10 +600,10 @@ const FAST=[
  [-5,'Fleece-lined long-sleeve','Fleece-lined tights','Light beanie, thin neck gaiter, thin gloves'],
  [-10,'Fleece-lined long-sleeve + light wind jacket','Fleece-lined tights','Warm REDHEAD beanie, neck gaiter, thin gloves']];
 const band=(list,c)=>list.find(r=>c>=r[0])||list[list.length-1];
+const rainToSnow=q=>!!q.rain&&q.c<0;
 function choose(q){
- const {c,wind,rain,snow}=q,fast=!!q.run,pick=[];
+ const {c,wind}=q,frozen=rainToSnow(q),rain=q.rain&&!frozen,snow=q.snow||frozen,fast=!!q.run,pick=[];
  const warn=snow&&c>=5?'It almost never snows at this temperature. Check the forecast again and, if the snow has stopped, switch off “Snow”.':
-  rain&&c<=0?'At this temperature rain quickly turns to ice. Today I’d run on a treadmill.':
   c>=35||fast&&c>=30?'In this heat I’d move the workout to early morning or late evening.':
   c< -15?'I don’t run outside when it’s this cold. Today it’s better to go to the gym.':
   fast&&c< -10?'An easy run is still fine in this cold, but I’d move intervals indoors.':'';
@@ -614,7 +614,9 @@ function choose(q){
  if(wind){
   if(c>=10&&c<15&&!fast)swapOuter('vest or light wind jacket');
   else if(c>=0&&c<8)swapOuter(fast?'light wind jacket':'windproof jacket');
-  else if(c<0&&c>=-5&&!fast)swapOuter('softshell');
+  else if(c<0&&c>=-5)swapOuter(fast?'windproof jacket':'softshell');
+  else if(c<-5&&fast)swapOuter('softshell');
+  if(fast&&c<5)extra=c>=0?'Light beanie, thin neck gaiter, thin gloves':c>=-5?'Warm REDHEAD beanie, thick neck gaiter, thin gloves':'Warm REDHEAD beanie, thick neck gaiter, warm gloves';
   if(c<0&&bottom==='Fleece-lined tights')bottom='Tights with Windstopper';
   if(c<= -11)extra=extra.replace('thick neck gaiter','thick neck gaiter over neck and face');
  }
@@ -631,6 +633,9 @@ function choose(q){
   cold?(jacket?4:7):jacket&&(rain||snow)?1:jacket?(hands||extra?11:2):(hands||extra?8:0);
  const kit={season:q.season,wind,rain,snow,frame,hood:frame===1||frame===9};
  let tip=
+  frozen&&c>=-5?'Below freezing it usually snows, so I picked an outfit for snow. If it really is raining, the road will ice over quickly and it’s better to run on a treadmill.':
+  frozen&&!(wind&&c<= -11)?'Below freezing it usually snows, so I picked an outfit for snow. If there’s ice under the snow, change your route or run on a treadmill.':
+  rain&&c===0?'At freezing point rain can turn to ice on the road. If it’s slippery, run on a treadmill.':
   snow&&fast?'Find a cleared stretch for your intervals. If there’s ice under the snow, it’s better to change your route.':
   rain&&c<=3?'Before you go, check for ice under the puddles.':
   c<= -11&&wind?'Wind makes this cold feel much harsher. Cover your face with a neck gaiter and run less than usual.':
@@ -738,7 +743,8 @@ const lowF=n=>Math.ceil((n-.5)*1.8+32),highF=n=>Math.ceil((n+.5)*1.8+32)-1,
 const format=c=>plus(unit?Math.round(c*1.8+32):c),
  degree=()=> (unit&&fValue!==null?plus(fValue):format(state.c))+'°'+(unit?'F':'C'),
  tag=()=>pres[state.season]===state.c?seasons[state.season]+' · '+degree():degree(),
- attributes=()=>['wind','rain','snow'].filter(id=>state[id]).map(k=>document.querySelector('[data-k="'+k+'"]').textContent.trim());
+ shown=k=>k==='rain'?state.rain&&!rainToSnow(state):k==='snow'?state.snow||rainToSnow(state):!!state[k],
+ attributes=()=>['wind','rain','snow'].filter(shown).map(k=>document.querySelector('[data-k="'+k+'"]').textContent.trim());
 function currentPicture(){
  const now=kitNow;
  return {kit:{...now,cut:trans},clock:t,title:tag()};
@@ -795,7 +801,7 @@ function display(runCut=true){
  act($('cels'),unit===0);act($('fahr'),unit===1);
  all('[data-s]').forEach(b=>act(b,+b.dataset.s===state.season));
  all('[data-r]').forEach(b=>act(b,+b.dataset.r===state.run));
- all('[data-k]').forEach(b=>act(b,!!state[b.dataset.k]));
+ all('[data-k]').forEach(b=>act(b,shown(b.dataset.k)));
  $('headline').textContent=u.title;
  const sameAt=v=>{const next=choose({...state,c:v});return !next.stop&&next.pick.every((x,i)=>u.pick[i]?.name===x.name)&&next.pick.length===u.pick.length};
  let lo=state.c,hi=lo;
@@ -814,7 +820,7 @@ function display(runCut=true){
 }
 all('[data-s]').forEach(b=>b.onclick=()=>{let j=+b.dataset.s;state={...init(j),run:state.run,snow:false};fValue=null;display()});
 all('[data-r]').forEach(b=>b.onclick=()=>{state.run=+b.dataset.r;display()});
-all('[data-k]').forEach(b=>b.onclick=()=>{let k=b.dataset.k;state[k]=!state[k];if(state[k]&&k==='rain')state.snow=false;if(state[k]&&k==='snow')state.rain=false;state.solid=false;display()});
+all('[data-k]').forEach(b=>b.onclick=()=>{let k=b.dataset.k;if(k==='snow'&&rainToSnow(state)){state.rain=false;display();return}state[k]=!state[k];if(state[k]&&k==='rain')state.snow=false;if(state[k]&&k==='snow')state.rain=false;state.solid=false;display()});
 function changeTemp(value){
  if(!Number.isFinite(value)){display(false);return}
  const val=Math.round(Math.min(unit?140:60,Math.max(unit?-58:-50,value)));
