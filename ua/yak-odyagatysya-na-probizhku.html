@@ -13,7 +13,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Що одягнути на пробіжку за погодою: таблиця від +30 до −15 °C</title>
-<meta name="description" content="Як одягатися на пробіжку за +15, +10, +5, 0 і −10 °C: фото, таблиця за градусами й підбір під твою погоду в один дотик. Від тренерки з бігу Інни Рижих.">
+<meta name="description" content="Як одягатися на пробіжку за +15, +10, +5, 0 і −10 °C: фото, таблиця за градусами й підбір під твою погоду. Від тренерки з бігу Інни Рижих.">
 <meta name="author" content="Інна Рижих">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://innatri.com/ua/yak-odyagatysya-na-probizhku.html">
@@ -26,13 +26,13 @@
 <meta property="og:locale" content="uk_UA">
 <meta property="og:url" content="https://innatri.com/ua/yak-odyagatysya-na-probizhku.html">
 <meta property="og:title" content="Що одягнути на пробіжку сьогодні">
-<meta property="og:description" content="Підбір одягу для бігу під твою погоду в один дотик. Від +30 до −15 °C, на легкий біг і на інтервали.">
+<meta property="og:description" content="Підбір одягу для бігу під твою погоду. Від +30 до −15 °C, на легкий біг і на інтервали.">
 <meta property="og:image" content="https://innatri.com/assets/odezhda/og-odezhda-ua.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Що одягнути на пробіжку сьогодні">
-<meta name="twitter:description" content="Підбір одягу для бігу під твою погоду в один дотик. Від +30 до −15 °C, на легкий біг і на інтервали.">
+<meta name="twitter:description" content="Підбір одягу для бігу під твою погоду. Від +30 до −15 °C, на легкий біг і на інтервали.">
 <meta name="twitter:image" content="https://innatri.com/assets/odezhda/og-odezhda-ua.jpg">
 <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="96x96">
 <link rel="icon" href="/assets/favicon.png?v=4" type="image/png" sizes="96x96">
@@ -397,13 +397,16 @@ button,a,summary{touch-action:manipulation}
 @media(max-width:810px){.mast .personal{margin-top:10px}.mast .personal p{font-size:16px;line-height:1.36;margin-top:8px}#readIntro{display:inline-block;font:600 15px var(--sans);color:var(--red);text-decoration:underline;text-underline-offset:4px;min-height:40px;padding:0}#readIntro[aria-expanded=false]+#introRest{display:none}.mast{margin-bottom:0}}
 
 #controls .track{display:grid;grid-template-columns:1.35fr 1fr}#controls .track button{min-width:0;white-space:normal;font-size:clamp(14px,4vw,17px);line-height:1.15;padding:4px}
-.here{margin:0 0 12px}
-.hereBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:0 16px;border-radius:13px;background:var(--ink);color:#fff;font-size:15px;font-weight:630}
-.hereBtn:hover{background:#24354b}.hereBtn[disabled]{opacity:.7;cursor:progress}
-.hereBtn svg{width:19px;height:19px}
-#hereMsg{margin:8px 2px 0;font-size:14px;line-height:1.35;color:var(--sub)}
-#hereMsg a{color:inherit}
-@media(max-width:810px){.here{margin:14px 16px 2px}.hereBtn{min-height:44px}}
+.slide{margin:4px 0 14px}.slide label{display:none}
+#slide{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;padding:0;background:transparent;cursor:pointer;touch-action:pan-y;--at:calc(15px + (100% - 30px)*var(--p,.5))}
+#slide::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--red) var(--at),#cfcac4 var(--at))}
+#slide::-moz-range-track{height:6px;background:linear-gradient(90deg,var(--red) var(--at),#cfcac4 var(--at))}
+#slide::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border:3px solid #fff;border-radius:50%;background:var(--red);box-shadow:0 1px 5px #0005}
+#slide::-moz-range-thumb{box-sizing:border-box;width:30px;height:30px;border:3px solid #fff;border-radius:50%;background:var(--red);box-shadow:0 1px 5px #0005}
+#slide:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.slideEnds{display:flex;justify-content:space-between;font-size:14px;line-height:1;color:var(--sub)}
+@media(max-width:810px){#controls .slide{grid-area:3/1;margin:16px var(--pad) 0}.slide label{display:flex;justify-content:space-between;align-items:baseline;font:600 17px var(--sans)}.slide label b{font-size:22px;font-variant-numeric:tabular-nums}
+#start{grid-template-rows:repeat(10,auto)}#start #controls #weather{grid-area:4/1}#start #controls .track{grid-area:5/1}#start #controls .answer{grid-area:6/1}#start #controls .links{grid-area:7/1}#start #exportMsg{grid-area:8/1}#start .tools{grid-area:9/1}}
 #dark{margin-top:8px;color:#c9c6c2}#dark[hidden]{display:none}
 .sheetSave{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.sheetSave .button{min-height:46px;padding:0 18px;background:var(--ink);color:#fff;font:600 15px var(--sans)}
 .read{margin:clamp(28px,4vw,70px) 0}
@@ -435,7 +438,7 @@ button,a,summary{touch-action:manipulation}
 @media(max-width:620px){.tempGrid{grid-template-columns:1fr;gap:26px}.tempGrid article{display:grid;grid-template-columns:118px minmax(0,1fr);gap:0 16px;align-items:start}.tempGrid h3{margin:0 0 6px}}
 .readMore{margin:0;padding:0;list-style:none;display:grid;gap:10px;font:400 18px/1.5 var(--sans)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Як одягатися на пробіжку: що одягнути за погодою", "description": "Як одягатися на пробіжку за +15, +10, +5, 0 і −10 °C: фото, таблиця за градусами й підбір під твою погоду в один дотик. Від тренерки з бігу Інни Рижих.", "image": "https://innatri.com/assets/odezhda/og-odezhda-ua.jpg", "inLanguage": "uk", "mainEntityOfPage": "https://innatri.com/ua/yak-odyagatysya-na-probizhku.html", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "@id": "https://innatri.com/#inna", "name": "Інна Рижих", "url": "https://innatri.com/ua/", "jobTitle": "Тренерка з бігу та триатлону", "description": "16 років у професійному триатлоні, понад 8 років тренерської практики. Засновниця InnaTri, тренерка команди REDHEAD.", "image": "https://innatri.com/assets/people/Photoroom_20240822_221402.JPG", "sameAs": ["https://t.me/InnaRH", "https://www.instagram.com/inna.tri", "https://www.youtube.com/@innatri", "https://www.triathlon.org/athletes/profile/7016/inna-ryzhykh"]}, "publisher": {"@type": "Organization", "name": "InnaTri", "logo": {"@type": "ImageObject", "url": "https://innatri.com/assets/favicon-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Як одягатися на пробіжку: що одягнути за погодою", "description": "Як одягатися на пробіжку за +15, +10, +5, 0 і −10 °C: фото, таблиця за градусами й підбір під твою погоду. Від тренерки з бігу Інни Рижих.", "image": "https://innatri.com/assets/odezhda/og-odezhda-ua.jpg", "inLanguage": "uk", "mainEntityOfPage": "https://innatri.com/ua/yak-odyagatysya-na-probizhku.html", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "@id": "https://innatri.com/#inna", "name": "Інна Рижих", "url": "https://innatri.com/ua/", "jobTitle": "Тренерка з бігу та триатлону", "description": "16 років у професійному триатлоні, понад 8 років тренерської практики. Засновниця InnaTri, тренерка команди REDHEAD.", "image": "https://innatri.com/assets/people/Photoroom_20240822_221402.JPG", "sameAs": ["https://t.me/InnaRH", "https://www.instagram.com/inna.tri", "https://www.youtube.com/@innatri", "https://www.triathlon.org/athletes/profile/7016/inna-ryzhykh"]}, "publisher": {"@type": "Organization", "name": "InnaTri", "logo": {"@type": "ImageObject", "url": "https://innatri.com/assets/favicon-512.png"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Підбір одягу для бігу за погодою", "url": "https://innatri.com/ua/yak-odyagatysya-na-probizhku.html", "applicationCategory": "SportsApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript", "inLanguage": "uk", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://innatri.com/#inna"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Головна", "item": "https://innatri.com/ua/"}, {"@type": "ListItem", "position": 2, "name": "Що одягнути на пробіжку", "item": "https://innatri.com/ua/yak-odyagatysya-na-probizhku.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "В чому бігати взимку?", "acceptedAnswer": {"@type": "Answer", "text": "У мороз до −5 °C мені вистачає лонгсліва з тонким флісом, вітрівки з підкладкою і лосин із флісом. Коли холодніше, беру лонгслів із товстим флісом, вітрівку міняю на софтшел, а лосини одягаю з Windstopper. Ще потрібні тепла шапка, товстий баф, рукавички та кросівки з GORE-TEX."}}, {"@type": "Question", "name": "В чому бігати восени та навесні?", "acceptedAnswer": {"@type": "Answer", "text": "За +10…+13 °C я одягаю тонкий лонгслів і тонкі лосини. За +5…+9 °C додаю легку вітрівку, а ближче до +5 °C ще баф і легку шапку. Восени мені за тих самих +10 °C набагато тепліше, ніж навесні після зими, тому орієнтуйся і на свої відчуття."}}, {"@type": "Question", "name": "На скільки градусів тепліше одягатися на біг?", "acceptedAnswer": {"@type": "Answer", "text": "У суху погоду без вітру на легкий біг я одягаюся так, ніби на вулиці на 5–7 °C тепліше. На інтервали одягаюся ще легше, бо на них швидко стає спекотно."}}, {"@type": "Question", "name": "Чи можна бігати в шортах за +10 °C?", "acceptedAnswer": {"@type": "Answer", "text": "Можна, якщо ти швидко зігріваєшся. Сама я на легку пробіжку одягаю шорти з +14 °C, а на інтервали з +12 °C."}}, {"@type": "Question", "name": "Коли на пробіжку потрібні шапка й рукавички?", "acceptedAnswer": {"@type": "Answer", "text": "Легку шапку або баф на голову я одягаю вже за +7 °C, рукавички, коли холодніше за +5 °C. Тепла шапка потрібна в мороз."}}, {"@type": "Question", "name": "Що одягнути на пробіжку в дощ?", "acceptedAnswer": {"@type": "Answer", "text": "Коли холодніше за +15 °C, непромокальну куртку з капюшоном. У теплий дощ вистачить кепки. Якщо дощ холодний, приблизно до +10 °C, одягни кросівки з GORE-TEX."}}, {"@type": "Question", "name": "До якої температури можна бігати на вулиці?", "acceptedAnswer": {"@type": "Answer", "text": "На легкі пробіжки я виходжу до −15 °C, а інтервали переношу в зал, коли холодніше за −10 °C. У вітер мороз відчувається сильніше, тому зважай і на нього."}}]}</script>
@@ -482,7 +485,7 @@ button,a,summary{touch-action:manipulation}
 <div class="figBase"><button id="photo" aria-label="На весь екран" title="На весь екран"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg> На весь екран</button><button id="quit" hidden>Повернутися до підбору</button></div>
 </figure>
 <div class="panel" id="controls">
-<div class="inputs"><div class="here"><button type="button" id="here" class="hereBtn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C12 21 5 14.5 5 9.5A7 7 0 0 1 19 9.5C19 14.5 12 21 12 21ZM14.5 9.5A2.5 2.5 0 1 1 9.5 9.5A2.5 2.5 0 1 1 14.5 9.5Z"/></svg><span>Яка в мене зараз погода</span></button><p id="hereMsg" role="status" hidden></p></div><div class="season" id="seasons" role="group" aria-label="Пора року">
+<div class="inputs"><div class="season" id="seasons" role="group" aria-label="Пора року">
 <button data-s="0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7C6 -3 0 7 7 12C-2 18 7 24 12 17C17 24 26 17 17 12C25 7 17 -2 12 7ZM14 12A2 2 0 1 0 10 12A2 2 0 1 0 14 12Z"/></svg>Весна<small></small></button><button data-s="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12ZM12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.6 6.6M17.4 17.4L19 19M19 5L17.4 6.6M6.6 17.4L5 19"/></svg>Літо<small></small></button><button data-s="2" class="active"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 17C2 9 8 6 12 6Q18 6 20 3C22 16 13 23 5 17ZM3 21L15 10"/></svg>Осінь<small></small></button><button data-s="3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V22M9 4L12 7L15 4M9 20L12 17L15 20M3 7L21 17M3 17L21 7M3 10L7 9L6 5M3 14L7 15L6 19M21 10L17 9L18 5M21 14L17 15L18 19"/></svg>Зима<small></small></button></div>
 <div class="setting">
 <div class="stepper"><button id="minus" aria-label="Зменшити температуру"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button>
@@ -490,6 +493,7 @@ button,a,summary{touch-action:manipulation}
 <button id="plus" aria-label="Збільшити температуру"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button></div>
 <button type="button" id="switchScale" aria-label="Перейти на градуси Фаренгейта">°C</button><label for="temp" id="realTemp">Температура повітря</label>
 <div class="unit" role="group" aria-label="Одиниці вимірювання"><button id="cels" class="active">°C</button><button id="fahr">°F</button></div></div>
+<div class="slide"><label for="slide">Температура надворі <b id="slideNow"></b></label><input type="range" id="slide" min="-20" max="35" step="1" value="7"><div class="slideEnds" aria-hidden="true"><span id="slideLo"></span><span id="slideHi"></span></div></div>
 <div class="track" role="group" aria-label="Тренування">
 <button data-r="0" class="active">Легка пробіжка</button><button data-r="1">Інтервали</button>
 </div>
@@ -804,6 +808,9 @@ function display(runCut=true){
  $('switchScale').setAttribute('aria-label',unit?'Перейти на градуси Цельсія':'Перейти на градуси Фаренгейта');
  $('temp').classList.toggle('long',$('temp').value.length>3);
  $('temp').setAttribute('aria-label','Температура повітря, '+(unit?'градуси Фаренгейта':'градуси Цельсія'));
+ const sl=$('slide'),lim=unit?[-4,95]:[-20,35],now=unit&&fValue!==null?fValue:unit?Math.round(state.c*1.8+32):state.c;sl.min=lim[0];sl.max=lim[1];sl.value=now;
+ sl.style.setProperty('--p',(Number(sl.value)-lim[0])/(lim[1]-lim[0]));sl.setAttribute('aria-valuetext',degree());
+ $('slideNow').textContent=degree();$('slideLo').textContent=plus(lim[0])+'°';$('slideHi').textContent=plus(lim[1])+'°';
  act($('cels'),unit===0);act($('fahr'),unit===1);
  all('[data-s]').forEach(b=>act(b,+b.dataset.s===state.season));
  all('[data-r]').forEach(b=>act(b,+b.dataset.r===state.run));
@@ -835,6 +842,7 @@ function changeTemp(value){
 }
 $('switchScale').onclick=()=>{unit=1-unit;display(false)};
 $('temp').oninput=e=>{const v=e.target.value.trim().replace('−','-');if(!/^[+-]?[0-9]{1,3}$/.test(v))return;editingTemp=true;try{changeTemp(+v)}finally{editingTemp=false}};
+$('slide').oninput=e=>changeTemp(+e.target.value);
 $('temp').onfocus=e=>e.target.select();
 $('temp').onchange=e=>{const part=e.target.value.trim().replace('−','-').replace(',','.');if(part&&Number.isFinite(Number(part)))changeTemp(+part);else display(false)};
 $('temp').onkeydown=e=>{if(e.key==='Enter')e.target.blur();if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();$(e.key==='ArrowUp'?'plus':'minus').click()}};
@@ -926,52 +934,6 @@ introBtn.onclick=()=>{const x=introBtn.getAttribute('aria-expanded')==='true';in
 const menu=document.getElementById('menu'),openerBtn=document.querySelector('.menu-btn'),closer=menu.querySelector('.menu-close');
 function setNav(on){menu.hidden=!on;openerBtn.setAttribute('aria-expanded',String(on));document.body.style.overflow=on?'hidden':'';(on?closer:openerBtn).focus()}
 openerBtn.onclick=()=>setNav(true);closer.onclick=()=>setNav(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)setNav(false)});
-</script><script>
-(function(){
- const btn=document.getElementById('here'),msg=document.getElementById('hereMsg');
- if(!('geolocation' in navigator)||!window.fetch){btn.parentElement.hidden=true;return}
- const say=html=>{msg.innerHTML=html;msg.hidden=!html};
- const box=btn.parentElement,home=box.parentElement,start=document.getElementById('start'),mq=window.matchMedia('(max-width:810px)');
- const place=()=>{if(mq.matches)start.parentElement.insertBefore(box,start);else home.insertBefore(box,home.firstChild)};
- place();mq.addEventListener('change',place);
- const src=' Погода: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, CC BY 4.0.';
- const seasonNow=()=>[3,3,0,0,0,1,1,1,2,2,2,3][new Date().getMonth()];
- async function forecast(lat,lon){
-  const key='innatri-wx-'+lat+','+lon,cached=JSON.parse(sessionStorage.getItem(key)||'null');
-  if(cached&&Date.now()-cached.at<30*60*1000)return cached.d;
-  const r=await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+lat+'&lon='+lon);
-  if(!r.ok)throw new Error('met '+r.status);
-  const d=await r.json();
-  try{sessionStorage.setItem(key,JSON.stringify({at:Date.now(),d}))}catch(e){}
-  return d;
- }
- function apply(d){
-  const ts=d.properties.timeseries,now=Date.now();let p=ts[0];
-  for(const x of ts){if(Date.parse(x.time)<=now)p=x;else break}
-  const det=p.data.instant.details,c=Math.round(det.air_temperature),w=det.wind_speed||0,
-   nx=p.data.next_1_hours||p.data.next_6_hours||{},code=(nx.summary&&nx.summary.symbol_code)||'';
-  let snow=/snow/.test(code)||(/sleet/.test(code)&&c<=0),rain=!snow&&/rain|sleet|drizzle/.test(code);
-  if(snow&&c>=5){snow=false;rain=true}
-  const windy=w>=5;
-  state={...init(seasonNow()),c,run:state.run,wind:windy,rain,snow};fValue=null;display();
-  const bits=[format(c)+' °'+(unit?'F':'C'),'вітер '+Math.round(w)+' м/с'];
-  if(rain)bits.push('дощ');if(snow)bits.push('сніг');
-  say('Зараз у тебе '+bits.join(', ')+'. Якщо надворі інакше, поправ нижче.'+src);
-  if(window.matchMedia('(max-width:810px)').matches)document.getElementById('scene').scrollIntoView({behavior:'smooth',block:'start'});
- }
- btn.onclick=()=>{
-  btn.disabled=true;track('outfit_weather_click');say('Дивлюся погоду…');
-  navigator.geolocation.getCurrentPosition(async pos=>{
-   const lat=pos.coords.latitude.toFixed(2),lon=pos.coords.longitude.toFixed(2);
-   try{apply(await forecast(lat,lon));track('outfit_weather_ok')}
-   catch(e){say('Сервіс погоди зараз не відповів. Постав температуру вручну нижче.')}
-   finally{btn.disabled=false}
-  },err=>{
-   btn.disabled=false;
-   say(err.code===1?'Без доступу до геолокації погоду не дізнатися. Дозволь доступ у браузері або постав температуру вручну нижче.':'Не вдалося визначити місце. Постав температуру вручну нижче.');
-  },{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
- };
-})();
 </script>
 <script src="/assets/lang.js"></script>
 <script src="/assets/js/leads.js" defer></script>

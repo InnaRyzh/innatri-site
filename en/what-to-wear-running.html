@@ -13,7 +13,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>What to Wear Running: Outfit Calculator by Temperature (°F, °C)</title>
-<meta name="description" content="What to wear running in 60, 50, 40, 30 or 20 degree weather: photos, a chart in °F and °C, and an outfit for your weather in one tap from a pro coach.">
+<meta name="description" content="What to wear running in 60, 50, 40, 30 or 20 degree weather: photos, a chart in °F and °C, and an outfit for your weather from a pro coach.">
 <meta name="author" content="Inna Ryzhykh">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://innatri.com/en/what-to-wear-running.html">
@@ -26,13 +26,13 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://innatri.com/en/what-to-wear-running.html">
 <meta property="og:title" content="What to wear running today">
-<meta property="og:description" content="Get a running outfit for your weather in one tap. Easy runs and intervals, from 95°F down to 5°F.">
+<meta property="og:description" content="Get a running outfit for your weather. Easy runs and intervals, from 95°F down to 5°F.">
 <meta property="og:image" content="https://innatri.com/assets/odezhda/og-odezhda-en.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What to wear running today">
-<meta name="twitter:description" content="Get a running outfit for your weather in one tap. Easy runs and intervals, from 95°F down to 5°F.">
+<meta name="twitter:description" content="Get a running outfit for your weather. Easy runs and intervals, from 95°F down to 5°F.">
 <meta name="twitter:image" content="https://innatri.com/assets/odezhda/og-odezhda-en.jpg">
 <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="96x96">
 <link rel="icon" href="/assets/favicon.png?v=4" type="image/png" sizes="96x96">
@@ -397,13 +397,16 @@ button,a,summary{touch-action:manipulation}
 @media(max-width:810px){.mast .personal{margin-top:10px}.mast .personal p{font-size:16px;line-height:1.36;margin-top:8px}#readIntro{display:inline-block;font:600 15px var(--sans);color:var(--red);text-decoration:underline;text-underline-offset:4px;min-height:40px;padding:0}#readIntro[aria-expanded=false]+#introRest{display:none}.mast{margin-bottom:0}}
 
 #controls .track{display:grid;grid-template-columns:1.35fr 1fr}#controls .track button{min-width:0;white-space:normal;font-size:clamp(14px,4vw,17px);line-height:1.15;padding:4px}
-.here{margin:0 0 12px}
-.hereBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:0 16px;border-radius:13px;background:var(--ink);color:#fff;font-size:15px;font-weight:630}
-.hereBtn:hover{background:#24354b}.hereBtn[disabled]{opacity:.7;cursor:progress}
-.hereBtn svg{width:19px;height:19px}
-#hereMsg{margin:8px 2px 0;font-size:14px;line-height:1.35;color:var(--sub)}
-#hereMsg a{color:inherit}
-@media(max-width:810px){.here{margin:14px 16px 2px}.hereBtn{min-height:44px}}
+.slide{margin:4px 0 14px}.slide label{display:none}
+#slide{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;padding:0;background:transparent;cursor:pointer;touch-action:pan-y;--at:calc(15px + (100% - 30px)*var(--p,.5))}
+#slide::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--red) var(--at),#cfcac4 var(--at))}
+#slide::-moz-range-track{height:6px;background:linear-gradient(90deg,var(--red) var(--at),#cfcac4 var(--at))}
+#slide::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border:3px solid #fff;border-radius:50%;background:var(--red);box-shadow:0 1px 5px #0005}
+#slide::-moz-range-thumb{box-sizing:border-box;width:30px;height:30px;border:3px solid #fff;border-radius:50%;background:var(--red);box-shadow:0 1px 5px #0005}
+#slide:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.slideEnds{display:flex;justify-content:space-between;font-size:14px;line-height:1;color:var(--sub)}
+@media(max-width:810px){#controls .slide{grid-area:3/1;margin:16px var(--pad) 0}.slide label{display:flex;justify-content:space-between;align-items:baseline;font:600 17px var(--sans)}.slide label b{font-size:22px;font-variant-numeric:tabular-nums}
+#start{grid-template-rows:repeat(10,auto)}#start #controls #weather{grid-area:4/1}#start #controls .track{grid-area:5/1}#start #controls .answer{grid-area:6/1}#start #controls .links{grid-area:7/1}#start #exportMsg{grid-area:8/1}#start .tools{grid-area:9/1}}
 #dark{margin-top:8px;color:#c9c6c2}#dark[hidden]{display:none}
 .sheetSave{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.sheetSave .button{min-height:46px;padding:0 18px;background:var(--ink);color:#fff;font:600 15px var(--sans)}
 .read{margin:clamp(28px,4vw,70px) 0}
@@ -435,7 +438,7 @@ button,a,summary{touch-action:manipulation}
 @media(max-width:620px){.tempGrid{grid-template-columns:1fr;gap:26px}.tempGrid article{display:grid;grid-template-columns:118px minmax(0,1fr);gap:0 16px;align-items:start}.tempGrid h3{margin:0 0 6px}}
 .readMore{margin:0;padding:0;list-style:none;display:grid;gap:10px;font:400 18px/1.5 var(--sans)}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What to wear running: outfits by temperature", "description": "What to wear running in 60, 50, 40, 30 or 20 degree weather: photos, a chart in °F and °C, and an outfit for your weather in one tap from a pro coach.", "image": "https://innatri.com/assets/odezhda/og-odezhda-en.jpg", "inLanguage": "en", "mainEntityOfPage": "https://innatri.com/en/what-to-wear-running.html", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "@id": "https://innatri.com/#inna", "name": "Inna Ryzhykh", "url": "https://innatri.com/en/", "jobTitle": "Running and triathlon coach", "description": "16 years in professional triathlon, 8+ years of coaching. Founder of InnaTri, coach of the REDHEAD team.", "image": "https://innatri.com/assets/people/Photoroom_20240822_221402.JPG", "sameAs": ["https://t.me/InnaRH", "https://www.instagram.com/inna.tri", "https://www.youtube.com/@innatri", "https://www.triathlon.org/athletes/profile/7016/inna-ryzhykh"]}, "publisher": {"@type": "Organization", "name": "InnaTri", "logo": {"@type": "ImageObject", "url": "https://innatri.com/assets/favicon-512.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What to wear running: outfits by temperature", "description": "What to wear running in 60, 50, 40, 30 or 20 degree weather: photos, a chart in °F and °C, and an outfit for your weather from a pro coach.", "image": "https://innatri.com/assets/odezhda/og-odezhda-en.jpg", "inLanguage": "en", "mainEntityOfPage": "https://innatri.com/en/what-to-wear-running.html", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "author": {"@type": "Person", "@id": "https://innatri.com/#inna", "name": "Inna Ryzhykh", "url": "https://innatri.com/en/", "jobTitle": "Running and triathlon coach", "description": "16 years in professional triathlon, 8+ years of coaching. Founder of InnaTri, coach of the REDHEAD team.", "image": "https://innatri.com/assets/people/Photoroom_20240822_221402.JPG", "sameAs": ["https://t.me/InnaRH", "https://www.instagram.com/inna.tri", "https://www.youtube.com/@innatri", "https://www.triathlon.org/athletes/profile/7016/inna-ryzhykh"]}, "publisher": {"@type": "Organization", "name": "InnaTri", "logo": {"@type": "ImageObject", "url": "https://innatri.com/assets/favicon-512.png"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "What to wear running calculator", "url": "https://innatri.com/en/what-to-wear-running.html", "applicationCategory": "SportsApplication", "operatingSystem": "All", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@id": "https://innatri.com/#inna"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://innatri.com/en/"}, {"@type": "ListItem", "position": 2, "name": "What to wear running", "item": "https://innatri.com/en/what-to-wear-running.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should I wear running in winter?", "acceptedAnswer": {"@type": "Answer", "text": "Down to 23°F (−5°C) I wear a light fleece-lined long-sleeve, a lined wind jacket and fleece-lined tights. When it gets colder, I take a thick fleece-lined long-sleeve and swap the wind jacket for a softshell and the tights for Windstopper ones. You also need a warm beanie, a thick neck gaiter, gloves and GORE-TEX shoes."}}, {"@type": "Question", "name": "What should I wear running in spring and autumn?", "acceptedAnswer": {"@type": "Answer", "text": "At 50–56°F (10–13°C) I wear a thin long-sleeve and thin tights. At 41–49°F (5–9°C) I add a light wind jacket, and closer to 41°F also a neck gaiter and a light beanie. In autumn I feel much warmer at 50°F than in spring right after winter, so go by how you feel too."}}, {"@type": "Question", "name": "How much warmer does it feel when you run?", "acceptedAnswer": {"@type": "Answer", "text": "For an easy run on a dry, calm day I dress as if it were 9–13°F (5–7°C) warmer outside. For intervals I dress even lighter, because you get hot quickly."}}, {"@type": "Question", "name": "Can I run in shorts in 50 degree weather?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you warm up quickly. I switch to shorts at 57°F (14°C) for easy runs and at 54°F (12°C) for intervals."}}, {"@type": "Question", "name": "When do I need gloves and a hat for running?", "acceptedAnswer": {"@type": "Answer", "text": "I wear a light beanie or a neck gaiter on my head from 45°F (7°C) down, and gloves when it is colder than 41°F (5°C). A warm beanie is for freezing weather."}}, {"@type": "Question", "name": "What should I wear running in the rain?", "acceptedAnswer": {"@type": "Answer", "text": "If it is colder than 59°F (15°C), a waterproof jacket with a hood. In warm rain a cap is enough. In cold rain, up to about 50°F (10°C), wear GORE-TEX shoes."}}, {"@type": "Question", "name": "How cold is too cold to run outside?", "acceptedAnswer": {"@type": "Answer", "text": "I run easy outside down to 5°F (−15°C) and move intervals indoors below 14°F (−10°C). Wind makes the cold feel harsher, so check it as well."}}]}</script>
@@ -482,7 +485,7 @@ button,a,summary{touch-action:manipulation}
 <div class="figBase"><button id="photo" aria-label="Full screen" title="Full screen"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></svg> Full screen</button><button id="quit" hidden>Back to the picker</button></div>
 </figure>
 <div class="panel" id="controls">
-<div class="inputs"><div class="here"><button type="button" id="here" class="hereBtn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C12 21 5 14.5 5 9.5A7 7 0 0 1 19 9.5C19 14.5 12 21 12 21ZM14.5 9.5A2.5 2.5 0 1 1 9.5 9.5A2.5 2.5 0 1 1 14.5 9.5Z"/></svg><span>What’s my weather right now</span></button><p id="hereMsg" role="status" hidden></p></div><div class="season" id="seasons" role="group" aria-label="Season">
+<div class="inputs"><div class="season" id="seasons" role="group" aria-label="Season">
 <button data-s="0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7C6 -3 0 7 7 12C-2 18 7 24 12 17C17 24 26 17 17 12C25 7 17 -2 12 7ZM14 12A2 2 0 1 0 10 12A2 2 0 1 0 14 12Z"/></svg>Spring<small></small></button><button data-s="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12ZM12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.6 6.6M17.4 17.4L19 19M19 5L17.4 6.6M6.6 17.4L5 19"/></svg>Summer<small></small></button><button data-s="2" class="active"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 17C2 9 8 6 12 6Q18 6 20 3C22 16 13 23 5 17ZM3 21L15 10"/></svg>Autumn<small></small></button><button data-s="3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2V22M9 4L12 7L15 4M9 20L12 17L15 20M3 7L21 17M3 17L21 7M3 10L7 9L6 5M3 14L7 15L6 19M21 10L17 9L18 5M21 14L17 15L18 19"/></svg>Winter<small></small></button></div>
 <div class="setting">
 <div class="stepper"><button id="minus" aria-label="Lower the temperature"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button>
@@ -490,6 +493,7 @@ button,a,summary{touch-action:manipulation}
 <button id="plus" aria-label="Raise the temperature"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button></div>
 <button type="button" id="switchScale" aria-label="Switch to Fahrenheit">°C</button><label for="temp" id="realTemp">Air temperature</label>
 <div class="unit" role="group" aria-label="Units"><button id="cels" class="active">°C</button><button id="fahr">°F</button></div></div>
+<div class="slide"><label for="slide">Temperature outside <b id="slideNow"></b></label><input type="range" id="slide" min="-20" max="35" step="1" value="7"><div class="slideEnds" aria-hidden="true"><span id="slideLo"></span><span id="slideHi"></span></div></div>
 <div class="track" role="group" aria-label="Workout">
 <button data-r="0" class="active">Easy run</button><button data-r="1">Intervals</button>
 </div>
@@ -804,6 +808,9 @@ function display(runCut=true){
  $('switchScale').setAttribute('aria-label',unit?'Switch to Celsius':'Switch to Fahrenheit');
  $('temp').classList.toggle('long',$('temp').value.length>3);
  $('temp').setAttribute('aria-label','Air temperature, '+(unit?'degrees Fahrenheit':'degrees Celsius'));
+ const sl=$('slide'),lim=unit?[-4,95]:[-20,35],now=unit&&fValue!==null?fValue:unit?Math.round(state.c*1.8+32):state.c;sl.min=lim[0];sl.max=lim[1];sl.value=now;
+ sl.style.setProperty('--p',(Number(sl.value)-lim[0])/(lim[1]-lim[0]));sl.setAttribute('aria-valuetext',degree());
+ $('slideNow').textContent=degree();$('slideLo').textContent=plus(lim[0])+'°';$('slideHi').textContent=plus(lim[1])+'°';
  act($('cels'),unit===0);act($('fahr'),unit===1);
  all('[data-s]').forEach(b=>act(b,+b.dataset.s===state.season));
  all('[data-r]').forEach(b=>act(b,+b.dataset.r===state.run));
@@ -835,6 +842,7 @@ function changeTemp(value){
 }
 $('switchScale').onclick=()=>{unit=1-unit;display(false)};
 $('temp').oninput=e=>{const v=e.target.value.trim().replace('−','-');if(!/^[+-]?[0-9]{1,3}$/.test(v))return;editingTemp=true;try{changeTemp(+v)}finally{editingTemp=false}};
+$('slide').oninput=e=>changeTemp(+e.target.value);
 $('temp').onfocus=e=>e.target.select();
 $('temp').onchange=e=>{const part=e.target.value.trim().replace('−','-').replace(',','.');if(part&&Number.isFinite(Number(part)))changeTemp(+part);else display(false)};
 $('temp').onkeydown=e=>{if(e.key==='Enter')e.target.blur();if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();$(e.key==='ArrowUp'?'plus':'minus').click()}};
@@ -926,52 +934,6 @@ introBtn.onclick=()=>{const x=introBtn.getAttribute('aria-expanded')==='true';in
 const menu=document.getElementById('menu'),openerBtn=document.querySelector('.menu-btn'),closer=menu.querySelector('.menu-close');
 function setNav(on){menu.hidden=!on;openerBtn.setAttribute('aria-expanded',String(on));document.body.style.overflow=on?'hidden':'';(on?closer:openerBtn).focus()}
 openerBtn.onclick=()=>setNav(true);closer.onclick=()=>setNav(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)setNav(false)});
-</script><script>
-(function(){
- const btn=document.getElementById('here'),msg=document.getElementById('hereMsg');
- if(!('geolocation' in navigator)||!window.fetch){btn.parentElement.hidden=true;return}
- const say=html=>{msg.innerHTML=html;msg.hidden=!html};
- const box=btn.parentElement,home=box.parentElement,start=document.getElementById('start'),mq=window.matchMedia('(max-width:810px)');
- const place=()=>{if(mq.matches)start.parentElement.insertBefore(box,start);else home.insertBefore(box,home.firstChild)};
- place();mq.addEventListener('change',place);
- const src=' Weather: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, CC BY 4.0.';
- const seasonNow=()=>[3,3,0,0,0,1,1,1,2,2,2,3][new Date().getMonth()];
- async function forecast(lat,lon){
-  const key='innatri-wx-'+lat+','+lon,cached=JSON.parse(sessionStorage.getItem(key)||'null');
-  if(cached&&Date.now()-cached.at<30*60*1000)return cached.d;
-  const r=await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+lat+'&lon='+lon);
-  if(!r.ok)throw new Error('met '+r.status);
-  const d=await r.json();
-  try{sessionStorage.setItem(key,JSON.stringify({at:Date.now(),d}))}catch(e){}
-  return d;
- }
- function apply(d){
-  const ts=d.properties.timeseries,now=Date.now();let p=ts[0];
-  for(const x of ts){if(Date.parse(x.time)<=now)p=x;else break}
-  const det=p.data.instant.details,c=Math.round(det.air_temperature),w=det.wind_speed||0,
-   nx=p.data.next_1_hours||p.data.next_6_hours||{},code=(nx.summary&&nx.summary.symbol_code)||'';
-  let snow=/snow/.test(code)||(/sleet/.test(code)&&c<=0),rain=!snow&&/rain|sleet|drizzle/.test(code);
-  if(snow&&c>=5){snow=false;rain=true}
-  const windy=w>=5;
-  state={...init(seasonNow()),c,run:state.run,wind:windy,rain,snow};fValue=null;display();
-  const bits=[format(c)+'°'+(unit?'F':'C'),'wind '+(unit?Math.round(w*2.237)+' mph':Math.round(w*3.6)+' km/h')];
-  if(rain)bits.push('rain');if(snow)bits.push('snow');
-  say('Right now: '+bits.join(', ')+'. If it’s different outside, adjust it below.'+src);
-  if(window.matchMedia('(max-width:810px)').matches)document.getElementById('scene').scrollIntoView({behavior:'smooth',block:'start'});
- }
- btn.onclick=()=>{
-  btn.disabled=true;track('outfit_weather_click');say('Checking the weather…');
-  navigator.geolocation.getCurrentPosition(async pos=>{
-   const lat=pos.coords.latitude.toFixed(2),lon=pos.coords.longitude.toFixed(2);
-   try{apply(await forecast(lat,lon));track('outfit_weather_ok')}
-   catch(e){say('The weather service didn’t respond. Set the temperature yourself below.')}
-   finally{btn.disabled=false}
-  },err=>{
-   btn.disabled=false;
-   say(err.code===1?'I can’t check your weather without your location. Allow it in the browser or set the temperature yourself below.':'Your location couldn’t be found. Set the temperature yourself below.');
-  },{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
- };
-})();
 </script>
 <script src="/assets/lang.js"></script>
 <script src="/assets/js/leads.js" defer></script>
